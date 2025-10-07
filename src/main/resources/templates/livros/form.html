@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+<head th:replace="fragments/header :: header"></head>
+<body>
+<h2 th:text="${livro.id}!=null ? 'Editar Livro' : 'Novo Livro'">Novo Livro</h2>
+<form th:action="@{/livros/salvar}" th:object="${livro}" method="post">
+    <input type="hidden" th:field="*{id}" />
+    <div>
+        <label>Título:</label>
+        <input th:field="*{titulo}" />
+        <div th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></div>
+    </div>
+    <div>
+        <label>Autor:</label>
+        <input th:field="*{autor}" />
+    </div>
+    <div>
+        <label>Ano:</label>
+        <input th:field="*{ano}" type="number" />
+    </div>
+    <div>
+        <label>Status:</label>
+        <select th:field="*{status}">
+            <option th:value="${T(com.example.biblioteca.model.Livro.Status).DISPONIVEL}">DISPONIVEL</option>
+            <option th:value="${T(com.example.biblioteca.model.Livro.Status).EMPRESTADO}">EMPRESTADO</option>
+        </select>
+    </div>
+    <button type="submit">Salvar</button>
+</form>
+</body>
+</html>

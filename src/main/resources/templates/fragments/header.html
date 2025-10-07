@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="header">
+<head>
+    <meta charset="UTF-8" />
+    <title>Biblioteca Online</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/modern-normalize/modern-normalize.css"/>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        nav a { margin-right: 10px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background: #f2f2f2; }
+        .flash { padding: 8px; margin: 10px 0; border-radius: 4px; }
+        .flash-success { background: #e6ffed; border: 1px solid #b7f2c9; color: #0b6b2b; }
+        .flash-error { background: #ffe6e6; border: 1px solid #f2b7b7; color: #6b0b0b; }
+    </style>
+</head>
+<body>
+<nav>
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/livros}">Livros</a>
+    <a th:href="@{/livros/disponiveis}">Livros Disponíveis</a>
+    <a th:href="@{/usuarios}">Usuários</a>
+    <a th:href="@{/emprestimos}">Empréstimos</a>
+    <a th:href="@{/emprestimos/ativos}">Empréstimos Ativos</a>
+</nav>
+<hr/>
+<div th:if="${successMessage}" class="flash flash-success" th:text="${successMessage}"></div>
+<div th:if="${errorMessage}" class="flash flash-error" th:text="${errorMessage}"></div>
+</body>
+</html>

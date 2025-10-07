@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: header"></head>
+<body>
+<h2>Livros</h2>
+<a th:href="@{/livros/novo}">Novo Livro</a>
+<table>
+    <thead>
+        <tr><th>ID</th><th>Título</th><th>Autor</th><th>Ano</th><th>Status</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+        <tr th:each="livro : ${livros}">
+            <td th:text="${livro.id}">1</td>
+            <td th:text="${livro.titulo}">Título</td>
+            <td th:text="${livro.autor}">Autor</td>
+            <td th:text="${livro.ano}">2020</td>
+            <td th:text="${livro.status}">DISPONIVEL</td>
+            <td>
+                <a th:href="@{|/livros/editar/${livro.id}|}">Editar</a>
+                <form th:action="@{|/livros/excluir/${livro.id}|}" method="post" style="display:inline">
+                    <button type="submit">Excluir</button>
+                </form>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</body>
+</html>
